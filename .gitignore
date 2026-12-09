@@ -1,0 +1,14 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+data/
+secrets.properties
+
+.idea
+*.iws
+*.iml
+*.ipr
+.vscode/
+.DS_Store
