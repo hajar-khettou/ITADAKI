@@ -1,0 +1,9 @@
+fr.epita.team.itadaki
+fr.epita.team.itadaki.config
+fr.epita.team.itadaki.controller
+fr.epita.team.itadaki.dto
+fr.epita.team.itadaki.exception
+fr.epita.team.itadaki.model
+fr.epita.team.itadaki.repository
+fr.epita.team.itadaki.service
+fr.epita.team.itadaki.service.impl

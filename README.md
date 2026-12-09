@@ -56,16 +56,22 @@ Une seule instance peut tourner à la fois. Si une autre utilise déjà le port 
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | Description OpenAPI (JSON) | http://localhost:8080/v3/api-docs |
 | Console H2 | http://localhost:8080/h2-console |
+| Javadoc en ligne | https://hajar-khettou.github.io/ITADAKI/javadoc/ |
 
 ## Javadoc
 
-Toutes les classes, méthodes et champs sont documentés en Javadoc, et chaque package a son `package-info.java`. Pour générer la documentation HTML :
+**📖 [Voir la Javadoc en ligne](https://hajar-khettou.github.io/ITADAKI/javadoc/)**
+
+Toutes les classes, méthodes et champs sont documentés en Javadoc, et chaque package a son `package-info.java`. Une copie de la documentation HTML est dans [`docs/javadoc/`](docs/javadoc/), publiée par GitHub Pages.
+
+Pour la regénérer après une modification du code :
 
 ```bash
 ./mvnw javadoc:javadoc -Dshow=private
+rm -rf docs/javadoc && cp -r target/reports/apidocs docs/javadoc
 ```
 
-Elle est créée dans `target/reports/apidocs/` : ouvre `target/reports/apidocs/index.html` dans un navigateur. Sans `-Dshow=private`, seules les classes et méthodes publiques apparaissent.
+Elle est d'abord créée dans `target/reports/apidocs/` : tu peux aussi ouvrir `target/reports/apidocs/index.html` directement dans un navigateur. Sans `-Dshow=private`, seules les classes et méthodes publiques apparaissent.
 
 ## Accéder à la base de données
 
