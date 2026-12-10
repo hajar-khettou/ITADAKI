@@ -58,6 +58,23 @@ Une seule instance peut tourner à la fois. Si une autre utilise déjà le port 
 | Console H2 | http://localhost:8080/h2-console |
 | Javadoc en ligne | https://hajar-khettou.github.io/ITADAKI/javadoc/ |
 
+## Tests
+
+```bash
+./mvnw test
+```
+
+76 tests (JUnit 5, AssertJ, Mockito), sans clé d'API ni appel à Groq : l'IA est simulée par des mocks, et la base est une H2 en mémoire (la vraie base `./data` n'est pas touchée).
+
+| Classe de test | Ce qui est testé |
+|---|---|
+| `MomentTest` | Le moment déduit de l'heure, aux limites de chaque tranche (5 h, 11 h, 15 h, 18 h) |
+| `RepasServiceImplTest` | Calcul des calories et des macros, bornes des valeurs de l'IA, vérification et réduction des photos, réanalyse, correction, journal, calendrier, statistiques |
+| `AnalyseIaServiceImplTest` | Lecture de la réponse du modèle (JSON, balises `<think>`, texte autour), nouvel essai, pannes, contenu du message envoyé |
+| `RepasRepositoryTest` | Tri de l'historique, recherche entre deux dates, suppression en cascade |
+| `RepasControllerTest`, `SuiviControllerTest` | Routes, codes HTTP (201, 204, 400, 404, 422), validation et format des erreurs |
+| `ItadakiApplicationTests` | Le démarrage de l'application |
+
 ## Javadoc
 
 **📖 [Voir la Javadoc en ligne](https://hajar-khettou.github.io/ITADAKI/javadoc/)**
